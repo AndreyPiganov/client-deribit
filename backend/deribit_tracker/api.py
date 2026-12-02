@@ -5,7 +5,7 @@ from decimal import Decimal
 from typing import Annotated
 
 from fastapi import FastAPI, HTTPException, Query
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, field_serializer
 
 from deribit_tracker.application import ReadPrices
 from deribit_tracker.domain import PriceQuote, Ticker
@@ -17,6 +17,10 @@ class QuoteResponse(BaseModel):
     ticker: Ticker
     price: Decimal
     timestamp: int
+
+    @field_serializer("price")
+    def format_price(self, price: Decimal) -> str:
+        return format(price, "f")
 
 
 def create_api(
