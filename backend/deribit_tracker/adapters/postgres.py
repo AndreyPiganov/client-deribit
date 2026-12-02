@@ -2,7 +2,7 @@ from sqlalchemy import BigInteger, Column, MetaData, Numeric, Select, String, Ta
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.engine import Engine, RowMapping
 
-from deribit_tracker.domain import PriceQuote, Ticker
+from deribit_tracker.domain.prices import PriceQuote, Ticker
 
 
 def create_price_quotes_table() -> Table:

@@ -1,11 +1,13 @@
+from collections.abc import Iterator
 from decimal import Decimal
 
 import pytest
+from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
-from deribit_tracker.api import create_api
-from deribit_tracker.application import ReadPrices
-from deribit_tracker.domain import PriceQuote, Ticker
+from deribit_tracker.adapters.http import price_router
+from deribit_tracker.application.use_cases import ReadPrices
+from deribit_tracker.domain.prices import PriceQuote, Ticker
 
 
 class MemoryPriceRepository:
@@ -35,8 +37,11 @@ def repository() -> MemoryPriceRepository:
 
 
 @pytest.fixture
-def client(repository: MemoryPriceRepository) -> TestClient:
-    return TestClient(create_api(ReadPrices(repository)))
+def client(repository: MemoryPriceRepository) -> Iterator[TestClient]:
+    app = FastAPI()
+    app.include_router(price_router(ReadPrices(repository)))
+    with TestClient(app) as test_client:
+        yield test_client
 
 
 @pytest.fixture

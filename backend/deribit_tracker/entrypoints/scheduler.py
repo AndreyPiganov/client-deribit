@@ -5,11 +5,11 @@ from celery import Celery
 from celery.schedules import crontab
 from sqlalchemy import create_engine
 
-from deribit_tracker.application import CollectPrice
-from deribit_tracker.deribit import DeribitPriceClient
-from deribit_tracker.domain import Ticker
-from deribit_tracker.postgres import PostgresPriceRepository
-from deribit_tracker.settings import Settings
+from deribit_tracker.application.use_cases import CollectPrice
+from deribit_tracker.adapters.deribit import DeribitPriceClient
+from deribit_tracker.domain.prices import Ticker
+from deribit_tracker.adapters.postgres import PostgresPriceRepository
+from deribit_tracker.entrypoints.settings import Settings
 
 
 def create_celery(settings: Settings, collector: CollectPrice | None = None) -> Celery:

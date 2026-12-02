@@ -14,13 +14,13 @@ stop_children() {
 trap 'stop_children; exit 0' INT TERM
 
 alembic upgrade head
-python -m deribit_tracker.scheduler prepare
+python -m deribit_tracker.entrypoints.scheduler prepare
 
-uvicorn deribit_tracker.web:create_app --factory --host 127.0.0.1 --port 8000 &
+uvicorn deribit_tracker.entrypoints.web:create_app --factory --host 127.0.0.1 --port 8000 &
 children+=("$!")
-python -m deribit_tracker.scheduler worker &
+python -m deribit_tracker.entrypoints.scheduler worker &
 children+=("$!")
-python -m deribit_tracker.scheduler beat &
+python -m deribit_tracker.entrypoints.scheduler beat &
 children+=("$!")
 nginx -c /etc/nginx/tracker.conf -g 'daemon off;' &
 children+=("$!")

@@ -3,8 +3,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from deribit_tracker.application import CollectPrice, PriceSourceError
-from deribit_tracker.domain import PriceQuote, Ticker
+from deribit_tracker.application.ports import PriceSourceError
+from deribit_tracker.application.use_cases import CollectPrice
+from deribit_tracker.domain.prices import PriceQuote, Ticker
 
 
 def test_collect_saves_index_price_and_measurement_time(repository):

@@ -5,8 +5,8 @@ from functools import partial
 
 import aiohttp
 
-from deribit_tracker.application import PriceSourceError
-from deribit_tracker.domain import Ticker
+from deribit_tracker.application.ports import PriceSourceError
+from deribit_tracker.domain.prices import Ticker
 
 
 class DeribitPriceClient:

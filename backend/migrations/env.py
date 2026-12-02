@@ -1,8 +1,8 @@
 from alembic import context
 from sqlalchemy import create_engine, pool
 
-from deribit_tracker.postgres import create_price_quotes_table
-from deribit_tracker.settings import Settings
+from deribit_tracker.adapters.postgres import create_price_quotes_table
+from deribit_tracker.entrypoints.settings import Settings
 
 
 def run_migrations() -> None:

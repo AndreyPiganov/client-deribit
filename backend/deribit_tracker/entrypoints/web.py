@@ -4,10 +4,10 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import create_engine
 
-from deribit_tracker.api import create_api
-from deribit_tracker.application import ReadPrices
-from deribit_tracker.postgres import PostgresPriceRepository
-from deribit_tracker.settings import Settings
+from deribit_tracker.adapters.http import price_router
+from deribit_tracker.application.use_cases import ReadPrices
+from deribit_tracker.adapters.postgres import PostgresPriceRepository
+from deribit_tracker.entrypoints.settings import Settings
 
 
 def create_app() -> FastAPI:
@@ -20,4 +20,6 @@ def create_app() -> FastAPI:
         finally:
             engine.dispose()
 
-    return create_api(ReadPrices(PostgresPriceRepository(engine)), lifespan=lifespan)
+    app = FastAPI(title="Deribit Index Prices", lifespan=lifespan)
+    app.include_router(price_router(ReadPrices(PostgresPriceRepository(engine))))
+    return app

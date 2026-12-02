@@ -3,14 +3,14 @@ from unittest.mock import AsyncMock, MagicMock, patch
 
 import pytest
 
-from deribit_tracker.application import PriceSourceError
-from deribit_tracker.deribit import DeribitPriceClient
-from deribit_tracker.domain import Ticker
+from deribit_tracker.application.ports import PriceSourceError
+from deribit_tracker.adapters.deribit import DeribitPriceClient
+from deribit_tracker.domain.prices import Ticker
 
 
 @pytest.fixture
 def http_session():
-    with patch("deribit_tracker.deribit.aiohttp.ClientSession") as session_factory:
+    with patch("deribit_tracker.adapters.deribit.aiohttp.ClientSession") as session_factory:
         session = session_factory.return_value.__aenter__.return_value
         session.get = MagicMock()
         response = session.get.return_value.__aenter__.return_value
