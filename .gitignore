@@ -1,0 +1,11 @@
+/ТЗ.txt
+/.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.py[cod]
+*.egg-info/
+celerybeat-schedule*
+node_modules/
+dist/
