@@ -9,6 +9,10 @@ const markets = {
 
 const pageSize = 25;
 
+function todayUtc(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
 type PriceState =
   | { status: 'loading' }
   | { status: 'error' }
@@ -16,7 +20,7 @@ type PriceState =
 
 export function App() {
   const [ticker, setTicker] = useState<Ticker>('btc_usd');
-  const [date, setDate] = useState('');
+  const [date, setDate] = useState(todayUtc);
   const [revision, setRevision] = useState(0);
   const [visibleCount, setVisibleCount] = useState(pageSize);
   const [state, setState] = useState<PriceState>({ status: 'loading' });
@@ -96,9 +100,11 @@ export function App() {
             <div className="filters">
               <label className="date-filter">
                 <span>Дата (UTC)</span>
-                <input type="date" value={date} onChange={(event) => selectDate(event.currentTarget.value)} />
+                <input type="date" value={date} onChange={(event) => selectDate(event.currentTarget.value || todayUtc())} />
               </label>
-              {date && <button className="clear-button" type="button" onClick={() => selectDate('')}>Сбросить</button>}
+              <button className="clear-button" type="button" onClick={() => selectDate(date ? '' : todayUtc())}>
+                {date ? 'Вся история' : 'Сегодня'}
+              </button>
               <button className="refresh-button" type="button" onClick={refreshPrices} disabled={state.status === 'loading'}>Обновить</button>
             </div>
           </div>
